@@ -1,0 +1,71 @@
+# ──────────────────────────────────────────────────────────────
+# FinanceBR — .gitignore
+# Credentials NEVER go into source control.
+# Config lives in ~/.financebr/ (user's home dir, not here).
+# ──────────────────────────────────────────────────────────────
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# ── Credentials & Secrets (NEVER commit) ─────────────────────
+# FinanceBR stores all config in ~/.financebr/ — NOT here.
+# Extra guards in case someone copies files into the repo:
+config.json
+*.db
+*.sqlite
+*.sqlite3
+cookies.json
+secrets.*
+.env.local
+.env.production
+.env.development
+
+# ── Database ──────────────────────────────────────────────────
+financebr.db
+*.db-shm
+*.db-wal
+
+# ── Frontend build artifacts ──────────────────────────────────
+frontend/dist/
+frontend/node_modules/
+frontend/.vite/
+
+# ── Test artifacts ────────────────────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.lcov
+
+# ── IDE / OS ──────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Playwright ────────────────────────────────────────────────
+playwright-report/
+test-results/
+
+# ── Packaging ─────────────────────────────────────────────────
+*.whl
+MANIFEST

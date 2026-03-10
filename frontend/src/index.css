@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-zinc-950 text-zinc-300 selection:bg-brand-500/30 selection:text-brand-200;
+    }
+
+    /* Reset outline focus for a cleaner custom focus ring throughout the app */
+    *:focus-visible {
+        @apply outline-none ring-2 ring-brand-500/50 ring-offset-2 ring-offset-zinc-950;
+    }
+}
+
+/* Premium Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded-full border-[3px] border-solid border-zinc-950;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-600;
+}
+
+/* Utility to completely hide scrollbars when needed */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Recharts Customizations to override inline styles where needed */
+.recharts-tooltip-cursor {
+    fill: #27272a; /* zinc-800 */
+}
