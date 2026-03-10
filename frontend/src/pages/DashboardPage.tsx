@@ -109,18 +109,19 @@ function KPICard({
   };
 
   return (
-    <div className="bg-surface rounded-2xl p-5 border border-border shadow-sm flex flex-col justify-between">
-      <div className="flex justify-between items-start mb-4 gap-2">
-        <h3 className="text-zinc-400 text-sm font-medium line-clamp-1 flex-1">{title}</h3>
-        <div className={`p-2 rounded-lg shrink-0 ${bgColors[variant]}`}>
+    <div className="bg-zinc-900/30 backdrop-blur-xl hover:bg-zinc-900/50 transition-all duration-500 rounded-2xl p-5 border border-zinc-800/50 hover:border-brand-500/30 shadow-glass flex flex-col justify-between group overflow-hidden relative">
+      <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="flex justify-between items-start mb-4 gap-2 relative z-10">
+        <h3 className="text-zinc-400 text-sm font-medium line-clamp-1 flex-1 group-hover:text-zinc-300 transition-colors">{title}</h3>
+        <div className={`p-2 rounded-xl shrink-0 ${bgColors[variant]} shadow-inner backdrop-blur-sm transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
           <Icon className={`w-5 h-5 ${iconColors[variant]}`} />
         </div>
       </div>
-      <div className="min-w-0">
+      <div className="min-w-0 relative z-10 transition-transform duration-500 group-hover:translate-x-1">
         <p
           className={`text-lg sm:text-lg xl:text-[22px] 2xl:text-[24px] font-bold tracking-tight ${colors[variant]}`}
         >
-          <span className="inline-block whitespace-nowrap tabular-nums">
+          <span className="inline-block whitespace-nowrap tabular-nums drop-shadow-md">
             {fmt(amount)}
           </span>
         </p>
@@ -290,15 +291,18 @@ export default function DashboardPage() {
       </div>
 
       {/* Charts Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-surface rounded-2xl p-6 border border-border shadow-sm">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 relative">
+        <div className="absolute -inset-4 bg-brand-500/10 rounded-[2.5rem] blur-3xl -z-10 pointer-events-none opacity-50" />
+        <div className="bg-zinc-900/30 backdrop-blur-xl border border-white/5 shadow-glass rounded-2xl p-6 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none transition-all duration-700 group-hover:bg-brand-500/20" />
           <SectionHeader title="Evolução do Saldo" />
           <div className="h-[280px]">
             <BalanceLineChart data={balanceData} />
           </div>
         </div>
 
-        <div className="bg-surface rounded-2xl p-6 border border-border shadow-sm">
+        <div className="bg-zinc-900/30 backdrop-blur-xl border border-white/5 shadow-glass rounded-2xl p-6 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none transition-all duration-700 group-hover:bg-brand-500/20" />
           <SectionHeader title="Fluxo de Caixa" />
           <div className="h-[280px]">
             <MonthlyBarChart data={monthlyData} />
@@ -309,7 +313,7 @@ export default function DashboardPage() {
       {/* Three Column Layout for Secondary Data */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Pie Chart */}
-        <div className="bg-surface rounded-2xl p-6 border border-border shadow-sm lg:col-span-1">
+        <div className="bg-zinc-900/30 backdrop-blur-xl border border-white/5 shadow-glass hover:border-white/10 transition-colors duration-500 rounded-2xl p-6 lg:col-span-1">
           <SectionHeader title="Despesas por Categoria" />
           <div className="h-[260px]">
             <SpendingPieChart data={breakdown} />
@@ -317,7 +321,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Top Merchants */}
-        <div className="bg-surface rounded-2xl p-6 border border-border shadow-sm lg:col-span-1">
+        <div className="bg-zinc-900/30 backdrop-blur-xl border border-white/5 shadow-glass hover:border-white/10 transition-colors duration-500 rounded-2xl p-6 lg:col-span-1">
           <SectionHeader title="Maiores Gastos" />
           {topMerchants.length === 0 ? (
             <div className="h-full flex items-center justify-center text-zinc-500 text-sm pb-10">
@@ -329,7 +333,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Recent Transactions */}
-        <div className="bg-surface rounded-2xl p-6 border border-border shadow-sm lg:col-span-1 flex flex-col">
+        <div className="bg-zinc-900/30 backdrop-blur-xl border border-white/5 shadow-glass hover:border-white/10 transition-colors duration-500 rounded-2xl p-6 lg:col-span-1 flex flex-col">
           <SectionHeader title="Transações Recentes" />
           {recent.length === 0 ? (
             <div className="flex-1 flex items-center justify-center text-zinc-500 text-sm pb-10">
@@ -340,29 +344,29 @@ export default function DashboardPage() {
               {recent.map((tx) => (
                 <li
                   key={tx.id}
-                  className="flex items-center justify-between group py-2"
+                  className="flex items-center justify-between group py-2 hover:bg-white/[0.02] -mx-2 px-2 rounded-lg transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0 pr-4">
                     <div
-                      className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-sm bg-zinc-800 border border-zinc-700/50"
+                      className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-sm bg-zinc-800/80 border border-white/5 group-hover:border-brand-500/30 transition-colors group-hover:shadow-[0_0_15px_rgba(16,185,129,0.15)]"
                       title={tx.category?.name}
                     >
                       {tx.category?.icon || (
-                        <Banknote className="w-4 h-4 text-zinc-400" />
+                        <Banknote className="w-5 h-5 text-zinc-400 group-hover:text-brand-400 transition-colors" />
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-zinc-200 truncate leading-snug">
+                      <p className="text-sm font-medium text-zinc-200 truncate leading-snug group-hover:text-white transition-colors">
                         {tx.description}
                       </p>
-                      <p className="text-xs text-zinc-500">
+                      <p className="text-xs text-zinc-500 group-hover:text-zinc-400 transition-colors">
                         {fmtDateShort(tx.date)}
                       </p>
                     </div>
                   </div>
                   <span
-                    className={`text-sm font-semibold tabular-nums whitespace-nowrap ml-4 ${
-                      tx.amount > 0 ? "text-emerald-400" : "text-zinc-100"
+                    className={`text-sm font-semibold tabular-nums whitespace-nowrap ml-4 transition-transform group-hover:scale-105 ${
+                      tx.amount > 0 ? "text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]" : "text-zinc-100"
                     }`}
                   >
                     {tx.amount > 0 ? "+" : ""}
@@ -383,23 +387,23 @@ export default function DashboardPage() {
             {accounts.map((acc) => (
               <div
                 key={acc.id}
-                className="bg-surface rounded-xl p-4 border border-border shadow-sm hover:border-zinc-700 transition-colors"
+                className="bg-zinc-900/30 backdrop-blur-xl border border-white/5 shadow-glass hover:bg-white/[0.03] hover:-translate-y-1 transition-all duration-300 rounded-xl p-4 cursor-default group"
               >
                 <div className="flex justify-between items-start mb-2">
-                  <span className="text-xs font-medium text-zinc-500 bg-zinc-900 px-2 py-0.5 rounded-md border border-zinc-800">
+                  <span className="text-xs font-medium text-zinc-400 bg-black/40 px-2 py-0.5 rounded-md border border-white/5 backdrop-blur-sm shadow-inner group-hover:text-zinc-200 transition-colors">
                     {acc.institution}
                   </span>
                   {acc.account_type === "credit" && (
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-indigo-400">
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-brand-400 bg-brand-500/10 px-1.5 py-0.5 rounded-sm shadow-[0_0_10px_rgba(52,211,153,0.2)]">
                       Crédito
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-zinc-300 font-medium truncate mb-2">
+                <p className="text-sm text-zinc-300 font-medium truncate mb-2 group-hover:text-white transition-colors">
                   {acc.name}
                 </p>
                 <p
-                  className={`text-lg font-bold tracking-tight ${
+                  className={`text-lg font-bold tracking-tight transform transition-transform group-hover:scale-[1.02] origin-left ${
                     acc.balance >= 0 ? "text-zinc-100" : "text-rose-400"
                   }`}
                 >
